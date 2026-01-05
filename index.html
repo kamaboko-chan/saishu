@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>罰ゲーム</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- CSS読み込み -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>ルーレット</h1>
+  </header>
+
+  <main>
+    <section class="roulette-container">
+      <div class="wheel-wrap" id="wheelWrap">
+        <canvas id="wheelCanvas" width="420" height="420"></canvas>
+        <div class="pointer" id="pointer"><span class="pin" aria-hidden="true"></span></div>
+        <div class="wheel-center" aria-hidden="true"></div>
+      </div>
+
+      <div class="controls">
+        <div class="spin-row">
+          <button id="spinBtn">まわす</button>
+        </div>
+        <div id="result" class="result">まわしてみよう</div>
+
+        <div class="editor">
+          <label for="itemInput">罰を追加</label>
+          <div class="input-row">
+            <input id="itemInput" type="text" placeholder="例: 腕立て10回" />
+            <button id="addItemBtn">追加</button>
+          </div>
+
+          <div class="list-area">
+            <h4>項目一覧</h4>
+            <ul id="itemsList"></ul>
+            <div class="list-actions">
+              <button id="clearBtn">全てクリア</button>
+              <button id="resetBtn">テンプレ罰に変更</button>
+            </div>
+          </div>
+          <div class="special-area">
+            <h4>特別イベント設定</h4>
+            <div class="special-item">
+              <label for="angelProbability">天国罰 確率 (%):</label>
+              <input id="angelProbability" type="number" min="0" max="100" step="1" />
+              <label for="angelPenalty">罰内容:</label>
+              <input id="angelPenalty" type="text" />
+            </div>
+            <div class="special-item">
+              <label for="godProbability">地獄罰 確率 (%):</label>
+              <input id="godProbability" type="number" min="0" max="100" step="1" />
+              <label for="godPenalty">罰内容:</label>
+              <input id="godPenalty" type="text" />
+            </div>
+            <button id="saveSpecialBtn">保存</button>
+          </div>
+          <div class="archive-area">
+            <h4>項目を保存</h4>
+            <div class="archive-controls">
+              <input id="archiveName" type="text" placeholder="保存名を入力" />
+              <button id="saveArchiveBtn">保存</button>
+              <input id="importFile" type="file" accept="application/json" />
+            </div>
+            <ul id="archivesList"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- JavaScript読み込み -->
+  <!-- 大きな停止オーバーレイ（パチンコ風） -->
+  <div id="bigStopOverlay" class="big-stop-overlay hidden" aria-hidden="true">
+    <button id="bigStopBtn" class="big-stop-btn">止めて！！</button>
+    <button id="pauseBtn" class="pause-btn">一時停止</button>
+  </div>
+
+  <!-- 弾幕コメントコンテナ -->
+  <div id="barrageContainer" class="barrage-container"></div>
+
+  <!-- 結果オーバーレイ -->
+  <div id="resultOverlay" class="result-overlay hidden">
+    <div id="bigResult" class="big-result"></div>
+  </div>
+
+  <!-- 特別イベントオーバーレイ -->
+  <div id="specialOverlay" class="special-overlay hidden">
+    <div id="specialMessage" class="special-message"></div>
+    <div id="specialPenalty" class="special-penalty"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
